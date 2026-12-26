@@ -1,0 +1,420 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass{article}
+\usepackage{amsmath, amssymb, graphics, setspace}
+
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\newcounter{mathematicapage}
+\begin{document}
+
+Metric definition and inverse
+
+\begin{doublespace}
+\noindent\(\pmb{\text{coords}=\{t,l,\text{th},\text{ph}\};}\\
+\pmb{n=4;}\\
+\pmb{g=\text{DiagonalMatrix}[\{-\text{Exp}[2 v[l]],f[l],(l{}^{\wedge}2+(R){}^{\wedge}2),}\\
+\pmb{(l{}^{\wedge}2+(R){}^{\wedge}2) \text{Sin}[\text{th}]{}^{\wedge}2\}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\left\{-e^{2 v[l]},0,0,0\right\},\{0,f[l],0,0\},\left\{0,0,l^2+R^2,0\right\},\left\{0,0,0,\left(l^2+R^2\right) \text{Sin}[\text{th}]^2\right\}\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{ginv}=\text{Simplify}[\text{Inverse}[g]]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\left\{-e^{-2 v[l]},0,0,0\right\},\left\{0,\frac{1}{f[l]},0,0\right\},\left\{0,0,\frac{1}{l^2+R^2},0\right\},\left\{0,0,0,\frac{\text{Csc}[\text{th}]^2}{l^2+R^2}\right\}\right\}\)
+\end{doublespace}
+
+Christoffel symbols
+
+\begin{doublespace}
+\noindent\(\pmb{\text{gam}=}\\
+\pmb{\text{Table}[}\\
+\pmb{\text{Simplify}[}\\
+\pmb{\text{Sum}[\text{ginv}[[\text{rho},s]]*}\\
+\pmb{(D[g[[s,\text{nu}]],\text{coords}[[\text{mu}]]]+D[g[[s,\text{mu}]],\text{coords}[[\text{nu}]]]-}\\
+\pmb{D[g[[\text{mu},\text{nu}]],\text{coords}[[s]]])/2,\{s,n\}]],\{\text{rho},n\},}\\
+\pmb{\{\text{mu},n\},\{\text{nu},n\}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\left\{\left\{0,v'[l],0,0\right\},\left\{v'[l],0,0,0\right\},\{0,0,0,0\},\{0,0,0,0\}\right\},\left\{\left\{\frac{e^{2 v[l]} v'[l]}{f[l]},0,0,0\right\},\left\{0,\frac{f'[l]}{2
+f[l]},0,0\right\},\left\{0,0,-\frac{l}{f[l]},0\right\},\left\{0,0,0,-\frac{l \text{Sin}[\text{th}]^2}{f[l]}\right\}\right\},\left\{\{0,0,0,0\},\left\{0,0,\frac{l}{l^2+R^2},0\right\},\left\{0,\frac{l}{l^2+R^2},0,0\right\},\{0,0,0,-\text{Cos}[\text{th}]
+\text{Sin}[\text{th}]\}\right\},\left\{\{0,0,0,0\},\left\{0,0,0,\frac{l}{l^2+R^2}\right\},\{0,0,0,\text{Cot}[\text{th}]\},\left\{0,\frac{l}{l^2+R^2},\text{Cot}[\text{th}],0\right\}\right\}\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{TeXForm}[\text{gam}[[1]]]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\text{$\backslash $left(
+$\backslash $begin$\{$array$\}\{$cccc$\}$
+ 0 $\&$ v'(l) $\&$ 0 $\&$ 0 $\backslash \backslash $
+ v'(l) $\&$ 0 $\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ 0 $\&$ 0 $\backslash \backslash $
+$\backslash $end$\{$array$\}$
+$\backslash $right)}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{TeXForm}[\text{gam}[[2]]]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\text{$\backslash $left(
+$\backslash $begin$\{$array$\}\{$cccc$\}$
+ $\backslash $frac$\{$e${}^{\wedge}\{$2 v(l)$\}$ v'(l)$\}\{$f(l)$\}$ $\&$ 0 $\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ $\backslash $frac$\{$f'(l)$\}\{$2 f(l)$\}$ $\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ -$\backslash $frac$\{$l$\}\{$f(l)$\}$ $\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ 0 $\&$ -$\backslash $frac$\{$l $\backslash $sin ${}^{\wedge}$2($\backslash $text$\{$th$\}$)$\}\{$f(l)$\}$ $\backslash \backslash $
+$\backslash $end$\{$array$\}$
+$\backslash $right)}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{}}\\
+\pmb{\text{TeXForm}[\text{gam}[[3]]]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\text{$\backslash $left(
+$\backslash $begin$\{$array$\}\{$cccc$\}$
+ 0 $\&$ 0 $\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ $\backslash $frac$\{$l$\}\{$l${}^{\wedge}$2+R${}^{\wedge}$2$\}$ $\&$ 0 $\backslash \backslash $
+ 0 $\&$ $\backslash $frac$\{$l$\}\{$l${}^{\wedge}$2+R${}^{\wedge}$2$\}$ $\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ 0 $\&$ $\backslash $sin ($\backslash $text$\{$th$\}$) (-$\backslash $cos ($\backslash $text$\{$th$\}$)) $\backslash \backslash $
+$\backslash $end$\{$array$\}$
+$\backslash $right)}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{TeXForm}[\text{gam}[[4]]]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\text{$\backslash $left(
+$\backslash $begin$\{$array$\}\{$cccc$\}$
+ 0 $\&$ 0 $\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ 0 $\&$ $\backslash $frac$\{$l$\}\{$l${}^{\wedge}$2+R${}^{\wedge}$2$\}$ $\backslash \backslash $
+ 0 $\&$ 0 $\&$ 0 $\&$ $\backslash $cot ($\backslash $text$\{$th$\}$) $\backslash \backslash $
+ 0 $\&$ $\backslash $frac$\{$l$\}\{$l${}^{\wedge}$2+R${}^{\wedge}$2$\}$ $\&$ $\backslash $cot ($\backslash $text$\{$th$\}$) $\&$ 0 $\backslash \backslash
+$
+$\backslash $end$\{$array$\}$
+$\backslash $right)}\)
+\end{doublespace}
+
+Riemann tensor and ricci tensor
+
+\begin{doublespace}
+\noindent\(\pmb{\text{rie} = }\\
+\pmb{\text{Simplify}[}\\
+\pmb{\text{Table}[D[\text{gam}[[\text{rho},\text{nu},\text{sigma}]],\text{coords}[[\text{mu}]]]-}\\
+\pmb{D[\text{gam}[[\text{rho},\text{mu},\text{sigma}]],\text{coords}[[\text{nu}]]]+}\\
+\pmb{\text{Sum}[\text{gam}[[\text{rho},\text{mu},\text{lambda}]]*\text{gam}[[\text{lambda},\text{nu},\text{sigma}]]-}\\
+\pmb{\text{gam}[[\text{rho},\text{nu},\text{lambda}]]*\text{gam}[[\text{lambda},\text{mu},\text{sigma}]],\{\text{lambda},n\}],}\\
+\pmb{\{\text{mu},n\},\{\text{nu},n\},\{\text{rho},n\},\{\text{sigma},n\}]];}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{ricci1} = }\\
+\pmb{\text{Simplify}[\text{Table}[\text{Sum}[\text{rie}[[\text{sigma},\text{mu},\text{sigma},\text{nu}]],\{\text{sigma},n\}],}\\
+\pmb{\{\text{mu},n\},\{\text{nu},n\}]];}\\
+\pmb{\text{TeXForm}[\text{ricci1}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\text{$\backslash $left(
+$\backslash $begin$\{$array$\}\{$cccc$\}$
+ $\backslash $frac$\{$e${}^{\wedge}\{$2 v(l)$\}$ $\backslash $left(2 f(l) $\backslash $left($\backslash $frac$\{$2 l v'(l)$\}\{$l${}^{\wedge}$2+R${}^{\wedge}$2$\}$+v''(l)+v'(l)${}^{\wedge}$2$\backslash
+$right)-f'(l) v'(l)$\backslash $right)$\}\{$2 f(l)${}^{\wedge}$2$\}$ $\&$ 0 $\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ $\backslash $frac$\{$f'(l) $\backslash $left($\backslash $frac$\{$2 l$\}\{$l${}^{\wedge}$2+R${}^{\wedge}$2$\}$+v'(l)$\backslash $right)$\}\{$2
+f(l)$\}$-$\backslash $frac$\{$2 R${}^{\wedge}$2$\}\{\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)${}^{\wedge}$2$\}$-v''(l)-v'(l)${}^{\wedge}$2
+$\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ $\backslash $frac$\{$l f'(l)$\}\{$2 f(l)${}^{\wedge}$2$\}$-$\backslash $frac$\{$l v'(l)+1$\}\{$f(l)$\}$+1 $\&$ 0 $\backslash \backslash
+$
+ 0 $\&$ 0 $\&$ 0 $\&$ $\backslash $frac$\{\backslash $sin ${}^{\wedge}$2($\backslash $text$\{$th$\}$) $\backslash $left(l f'(l)-2 f(l) $\backslash
+$left(l v'(l)+1$\backslash $right)+2 f(l)${}^{\wedge}$2$\backslash $right)$\}\{$2 f(l)${}^{\wedge}$2$\}$ $\backslash \backslash $
+$\backslash $end$\{$array$\}$
+$\backslash $right)}\)
+\end{doublespace}
+
+Check for independent components of the Riemann tensor
+
+\begin{doublespace}
+\noindent\(\pmb{\text{lowerRie} = }\\
+\pmb{\text{Simplify}[\text{Table}[\text{Sum}[g[[\text{rho},s]]*\text{rie}[[\text{mu},\text{nu},s,\text{sigma}]],\{s,n\}],}\\
+\pmb{\{\text{rho},n\},\{\text{sigma},n\},\{\text{mu},n\},\{\text{nu},n\}]];}\\
+\pmb{\text{allPairs}=\text{Subsets}[\text{Range}[n],\{2\}]; }\\
+\pmb{\text{comps}=}\\
+\pmb{\text{Flatten}[}\\
+\pmb{\text{Table}[\{\text{allPairs}[[i]],\text{allPairs}[[j]],}\\
+\pmb{\text{Simplify}[\text{lowerRie}[[\text{Sequence}\text{@@}\text{allPairs}[[i]],}\\
+\pmb{\text{Sequence}\text{@@}\text{allPairs}[[j]]]]]\},\{i,6\},\{j,i,6\}],1];}\\
+\pmb{\text{nonzero}=\text{Select}[\text{comps},\#[[3]]\text{=!=}0\&]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\left\{\{1,2\},\{1,2\},\frac{e^{2 v[l]} \left(-f'[l] v'[l]+2 f[l] \left(v'[l]^2+v''[l]\right)\right)}{2 f[l]}\right\},\left\{\{1,3\},\{1,3\},\frac{e^{2
+v[l]} l v'[l]}{f[l]}\right\},\left\{\{1,4\},\{1,4\},\frac{e^{2 v[l]} l \text{Sin}[\text{th}]^2 v'[l]}{f[l]}\right\},\left\{\{2,3\},\{2,3\},-\frac{R^2}{l^2+R^2}+\frac{l
+f'[l]}{2 f[l]}\right\},\left\{\{2,4\},\{2,4\},\frac{\text{Sin}[\text{th}]^2 \left(-\frac{2 R^2 f[l]}{l^2+R^2}+l f'[l]\right)}{2 f[l]}\right\},\left\{\{3,4\},\{3,4\},\frac{\left(-l^2+\left(l^2+R^2\right)
+f[l]\right) \text{Sin}[\text{th}]^2}{f[l]}\right\}\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{TeXForm}[\text{nonzero}[[6,3]]]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\text{$\backslash $frac$\{\backslash $sin ${}^{\wedge}$2($\backslash $text$\{$th$\}$) $\backslash $left(f(l)
+   $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)-l${}^{\wedge}$2$\backslash $right)$\}\{$f(l)$\}$}\)
+\end{doublespace}
+
+Computation of the Einstein Tensor
+
+\begin{doublespace}
+\noindent\(\pmb{\text{ricciScalar}=}\\
+\pmb{\text{Simplify}[\text{Sum}[\text{ginv}[[\text{mu},\text{nu}]]*\text{ricci1}[[\text{mu},\text{nu}]],\{\text{mu},n\},\{\text{nu},n\}]];}\\
+\pmb{\text{TeXForm}[\text{ricciScalar}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\text{$\backslash $frac$\{\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right) f'(l) $\backslash $left($\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash
+$right) v'(l)+2 l$\backslash $right)-2 f(l) $\backslash $left($\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)${}^{\wedge}$2
+v''(l)+2 l $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)
+   v'(l)+$\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)${}^{\wedge}$2 v'(l)${}^{\wedge}$2+l${}^{\wedge}$2+2 R${}^{\wedge}$2$\backslash
+$right)+2 f(l)${}^{\wedge}$2 $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)$\}\{$f(l)${}^{\wedge}$2 $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash
+$right)${}^{\wedge}$2$\}$}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{Einstein} = }\\
+\pmb{\text{Simplify}[\text{Table}[\text{ricci1}[[\text{mu},\text{nu}]]-(1/2)*g[[\text{mu},\text{nu}]]*\text{ricciScalar},}\\
+\pmb{\{\text{mu},n\},\{\text{nu},n\}]];}\\
+\pmb{\text{TeXForm}[\text{Einstein}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\text{$\backslash $left(
+$\backslash $begin$\{$array$\}\{$cccc$\}$
+ $\backslash $frac$\{$e${}^{\wedge}\{$2 v(l)$\}$ $\backslash $left(l $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right) f'(l)+f(l)${}^{\wedge}$2
+$\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)-f(l) $\backslash $left(l${}^{\wedge}$2+2 R${}^{\wedge}$2$\backslash $right)$\backslash
+$right)$\}\{$f(l)${}^{\wedge}$2
+   $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)${}^{\wedge}$2$\}$ $\&$ 0 $\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ $\backslash $frac$\{$l $\backslash $left(2 $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right) v'(l)+l$\backslash $right)-f(l)
+$\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)$\}\{\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)${}^{\wedge}$2$\}$
+$\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ $\backslash $frac$\{\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)${}^{\wedge}$2 v''(l)+$\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash
+$right)${}^{\wedge}$2 v'(l)${}^{\wedge}$2+l $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right) v'(l)+R${}^{\wedge}$2$\}\{$f(l)
+   $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)$\}$-$\backslash $frac$\{$f'(l) $\backslash $left($\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash
+$right) v'(l)+l$\backslash $right)$\}\{$2 f(l)${}^{\wedge}$2$\}$ $\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ 0 $\&$ $\backslash $frac$\{\backslash $sin ${}^{\wedge}$2($\backslash $text$\{$th$\}$) $\backslash $left(2 f(l) $\backslash $left($\backslash
+$left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right) v''(l)+$\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right) v'(l)${}^{\wedge}$2+$\backslash
+$frac$\{$R${}^{\wedge}$2$\}\{$l${}^{\wedge}$2+R${}^{\wedge}$2$\}$+l
+   v'(l)$\backslash $right)-f'(l) $\backslash $left($\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right) v'(l)+l$\backslash $right)$\backslash
+$right)$\}\{$2 f(l)${}^{\wedge}$2$\}$ $\backslash \backslash $
+$\backslash $end$\{$array$\}$
+$\backslash $right)}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{lowDevF} = \text{Table}[D[L*\text{Exp}[G*p[l]],\text{coords}[[\text{beta}]]],\{\text{beta},n\}]}\\
+\pmb{\text{uppDevF} = }\\
+\pmb{\text{Table}[\text{Simplify}[\text{Sum}[\text{ginv}[[\text{alpha},\text{beta}]]*\text{lowDevF}[[\text{beta}]],\{\text{beta},n\}]],}\\
+\pmb{\{\text{alpha},n\}]}\\
+\pmb{\text{covDevLowDevF}=}\\
+\pmb{\text{Table}[D[\text{uppDevF}[[\text{alpha}]],\text{coords}[[\text{gamma}]]]+}\\
+\pmb{\text{Simplify}[\text{Sum}[\text{gam}[[\text{alpha},\text{gamma},\text{rho}]]*\text{uppDevF}[[\text{rho}]],\{\text{rho},n\}]],}\\
+\pmb{\{\text{alpha},n\},\{\text{gamma},n\}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{0,e^{G p[l]} G L p'[l],0,0\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{0,\frac{e^{G p[l]} G L p'[l]}{f[l]},0,0\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\left\{\frac{e^{G p[l]} G L p'[l] v'[l]}{f[l]},0,0,0\right\},\left\{0,-\frac{e^{G p[l]} G L f'[l] p'[l]}{2 f[l]^2}+\frac{e^{G p[l]}
+G^2 L p'[l]^2}{f[l]}+\frac{e^{G p[l]} G L p''[l]}{f[l]},0,0\right\},\left\{0,0,\frac{e^{G p[l]} G l L p'[l]}{\left(l^2+R^2\right) f[l]},0\right\},\left\{0,0,0,\frac{e^{G
+p[l]} G l L p'[l]}{\left(l^2+R^2\right) f[l]}\right\}\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{genDelta}[\text{up$\_$List},\text{low$\_$List}]\text{:=}}\\
+\pmb{\text{Det}[\text{Table}[\text{KroneckerDelta}[\text{up}[[i]],\text{low}[[j]]],\{i,4\},\{j,4\}]]}\\
+\pmb{}\\
+\pmb{\text{(*}\text{example}:\delta {}^{\wedge}\{0123\}\_\{0123\}=1\text{*)}}\\
+\pmb{\text{genDelta}[\{1,2,3,4\},\{1,2,3,4\}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(1\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{deltaMetric}=}\\
+\pmb{\text{Table}[}\\
+\pmb{(1/2)*(\text{KroneckerDelta}[\text{beta},\text{mu}]*g[[\text{nu},\text{delta}]]+}\\
+\pmb{\text{KroneckerDelta}[\text{beta},\text{nu}]*g[[\text{mu},\text{delta}]]),\{\text{beta},n\},}\\
+\pmb{\{\text{mu},n\},\{\text{nu},n\},\{\text{delta},n\}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\left\{\left\{\left\{-e^{2 v[l]},0,0,0\right\},\left\{0,\frac{f[l]}{2},0,0\right\},\left\{0,0,\frac{1}{2} \left(l^2+R^2\right),0\right\},\left\{0,0,0,\frac{1}{2}
+\left(l^2+R^2\right) \text{Sin}[\text{th}]^2\right\}\right\},\left\{\left\{0,\frac{f[l]}{2},0,0\right\},\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\}\right\},\left\{\left\{0,0,\frac{1}{2}
+\left(l^2+R^2\right),0\right\},\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\}\right\},\left\{\left\{0,0,0,\frac{1}{2} \left(l^2+R^2\right) \text{Sin}[\text{th}]^2\right\},\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\}\right\}\right\},\left\{\left\{\{0,0,0,0\},\left\{-\frac{1}{2}
+e^{2 v[l]},0,0,0\right\},\{0,0,0,0\},\{0,0,0,0\}\right\},\left\{\left\{-\frac{1}{2} e^{2 v[l]},0,0,0\right\},\{0,f[l],0,0\},\left\{0,0,\frac{1}{2}
+\left(l^2+R^2\right),0\right\},\left\{0,0,0,\frac{1}{2} \left(l^2+R^2\right) \text{Sin}[\text{th}]^2\right\}\right\},\left\{\{0,0,0,0\},\left\{0,0,\frac{1}{2}
+\left(l^2+R^2\right),0\right\},\{0,0,0,0\},\{0,0,0,0\}\right\},\left\{\{0,0,0,0\},\left\{0,0,0,\frac{1}{2} \left(l^2+R^2\right) \text{Sin}[\text{th}]^2\right\},\{0,0,0,0\},\{0,0,0,0\}\right\}\right\},\left\{\left\{\{0,0,0,0\},\{0,0,0,0\},\left\{-\frac{1}{2}
+e^{2 v[l]},0,0,0\right\},\{0,0,0,0\}\right\},\left\{\{0,0,0,0\},\{0,0,0,0\},\left\{0,\frac{f[l]}{2},0,0\right\},\{0,0,0,0\}\right\},\left\{\left\{-\frac{1}{2}
+e^{2 v[l]},0,0,0\right\},\left\{0,\frac{f[l]}{2},0,0\right\},\left\{0,0,\frac{1}{2} \left(2 l^2+2 R^2\right),0\right\},\left\{0,0,0,\frac{1}{2} \left(l^2+R^2\right)
+\text{Sin}[\text{th}]^2\right\}\right\},\left\{\{0,0,0,0\},\{0,0,0,0\},\left\{0,0,0,\frac{1}{2} \left(l^2+R^2\right) \text{Sin}[\text{th}]^2\right\},\{0,0,0,0\}\right\}\right\},\left\{\left\{\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\},\left\{-\frac{1}{2}
+e^{2 v[l]},0,0,0\right\}\right\},\left\{\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\},\left\{0,\frac{f[l]}{2},0,0\right\}\right\},\left\{\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\},\left\{0,0,\frac{1}{2}
+\left(l^2+R^2\right),0\right\}\right\},\left\{\left\{-\frac{1}{2} e^{2 v[l]},0,0,0\right\},\left\{0,\frac{f[l]}{2},0,0\right\},\left\{0,0,\frac{1}{2}
+\left(l^2+R^2\right),0\right\},\left\{0,0,0,\left(l^2+R^2\right) \text{Sin}[\text{th}]^2\right\}\right\}\right\}\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{RiemannFirstCoupleRaised}=}\\
+\pmb{\text{Table}[\text{Simplify}[\text{Sum}[\text{ginv}[[\text{sigma},a]]*\text{rie}[[\text{kappa},\text{lambda},\text{rho},a]],}\\
+\pmb{\{a,n\}]],\{\text{kappa},n\},\{\text{lambda},n\},\{\text{rho},n\},\{\text{sigma},n\}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\left\{\{\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\}\},\left\{\left\{0,\frac{f'[l] v'[l]-2 f[l] \left(v'[l]^2+v''[l]\right)}{2
+f[l]^2},0,0\right\},\left\{-\frac{f'[l] v'[l]-2 f[l] \left(v'[l]^2+v''[l]\right)}{2 f[l]^2},0,0,0\right\},\{0,0,0,0\},\{0,0,0,0\}\right\},\left\{\left\{0,0,-\frac{l
+v'[l]}{\left(l^2+R^2\right) f[l]},0\right\},\{0,0,0,0\},\left\{\frac{l v'[l]}{\left(l^2+R^2\right) f[l]},0,0,0\right\},\{0,0,0,0\}\right\},\left\{\left\{0,0,0,-\frac{l
+v'[l]}{\left(l^2+R^2\right) f[l]}\right\},\{0,0,0,0\},\{0,0,0,0\},\left\{\frac{l v'[l]}{\left(l^2+R^2\right) f[l]},0,0,0\right\}\right\}\right\},\left\{\left\{\left\{0,\frac{-\frac{f'[l]
+v'[l]}{2 f[l]}+v'[l]^2+v''[l]}{f[l]},0,0\right\},\left\{\frac{f'[l] v'[l]-2 f[l] \left(v'[l]^2+v''[l]\right)}{2 f[l]^2},0,0,0\right\},\{0,0,0,0\},\{0,0,0,0\}\right\},\{\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\}\},\left\{\{0,0,0,0\},\left\{0,0,\frac{-2
+R^2 f[l]+l \left(l^2+R^2\right) f'[l]}{2 \left(l^2+R^2\right)^2 f[l]^2},0\right\},\left\{0,\frac{2 R^2 f[l]-l \left(l^2+R^2\right) f'[l]}{2 \left(l^2+R^2\right)^2
+f[l]^2},0,0\right\},\{0,0,0,0\}\right\},\left\{\{0,0,0,0\},\left\{0,0,0,\frac{-2 R^2 f[l]+l \left(l^2+R^2\right) f'[l]}{2 \left(l^2+R^2\right)^2
+f[l]^2}\right\},\{0,0,0,0\},\left\{0,\frac{2 R^2 f[l]-l \left(l^2+R^2\right) f'[l]}{2 \left(l^2+R^2\right)^2 f[l]^2},0,0\right\}\right\}\right\},\left\{\left\{\left\{0,0,\frac{l
+v'[l]}{\left(l^2+R^2\right) f[l]},0\right\},\{0,0,0,0\},\left\{-\frac{l v'[l]}{\left(l^2+R^2\right) f[l]},0,0,0\right\},\{0,0,0,0\}\right\},\left\{\{0,0,0,0\},\left\{0,0,\frac{2
+R^2 f[l]-l \left(l^2+R^2\right) f'[l]}{2 \left(l^2+R^2\right)^2 f[l]^2},0\right\},\left\{0,\frac{-2 R^2 f[l]+l \left(l^2+R^2\right) f'[l]}{2 \left(l^2+R^2\right)^2
+f[l]^2},0,0\right\},\{0,0,0,0\}\right\},\{\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\}\},\left\{\{0,0,0,0\},\{0,0,0,0\},\left\{0,0,0,\frac{l^2+R^2-\frac{l^2}{f[l]}}{\left(l^2+R^2\right)^2}\right\},\left\{0,0,\frac{l^2-\left(l^2+R^2\right)
+f[l]}{\left(l^2+R^2\right)^2 f[l]},0\right\}\right\}\right\},\left\{\left\{\left\{0,0,0,\frac{l v'[l]}{\left(l^2+R^2\right) f[l]}\right\},\{0,0,0,0\},\{0,0,0,0\},\left\{-\frac{l
+v'[l]}{\left(l^2+R^2\right) f[l]},0,0,0\right\}\right\},\left\{\{0,0,0,0\},\left\{0,0,0,\frac{2 R^2 f[l]-l \left(l^2+R^2\right) f'[l]}{2 \left(l^2+R^2\right)^2
+f[l]^2}\right\},\{0,0,0,0\},\left\{0,\frac{-2 R^2 f[l]+l \left(l^2+R^2\right) f'[l]}{2 \left(l^2+R^2\right)^2 f[l]^2},0,0\right\}\right\},\left\{\{0,0,0,0\},\{0,0,0,0\},\left\{0,0,0,\frac{l^2-\left(l^2+R^2\right)
+f[l]}{\left(l^2+R^2\right)^2 f[l]}\right\},\left\{0,0,\frac{l^2+R^2-\frac{l^2}{f[l]}}{\left(l^2+R^2\right)^2},0\right\}\right\},\{\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\},\{0,0,0,0\}\}\right\}\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{doubleNablaFKronDeltaMetric}=}\\
+\pmb{\text{Table}[}\\
+\pmb{\text{Simplify}[}\\
+\pmb{\text{Sum}[2*\text{covDevLowDevF}[[\text{gamma},\text{alpha}]]*}\\
+\pmb{\text{genDelta}[\{\text{gamma},\text{del},\text{kappa},\text{lambda}\},}\\
+\pmb{\{\text{alpha},\text{beta},\text{rho},\text{sigma}\}]*\text{deltaMetric}[[\text{beta},\text{mu},\text{nu},\text{del}]],}\\
+\pmb{\{\text{alpha},n\},\{\text{gamma},n\},\{\text{beta},n\},\{\text{del},n\}]],\{\text{kappa},n\},}\\
+\pmb{\{\text{lambda},n\},\{\text{rho},n\},\{\text{sigma},n\},\{\text{mu},n\},\{\text{nu},n\}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{secondPiece}=}\\
+\pmb{\text{Table}[}\\
+\pmb{\text{Simplify}[}\\
+\pmb{\text{Sum}[\text{doubleNablaFKronDeltaMetric}[[\text{kappa},\text{lambda},\text{rho},}\\
+\pmb{\text{sigma},\text{mu},\text{nu}]]*\text{RiemannFirstCoupleRaised}[[\text{kappa},\text{lambda},}\\
+\pmb{\text{rho},\text{sigma}]],\{\text{kappa},n\},\{\text{lambda},n\},\{\text{rho},n\},\{\text{sigma},n\}]],}\\
+\pmb{\{\text{mu},n\},\{\text{nu},n\}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\left\{-\frac{1}{\left(l^2+R^2\right)^3 f[l]^3}4 e^{G p[l]+2 v[l]} G L \left(3 l^2 \left(l^2+R^2\right) f'[l] p'[l]+2 \left(l^2+R^2\right)^2
+f[l]^2 \left(G p'[l]^2+p''[l]\right)-f[l] \left(\left(4 l R^2+\left(l^2+R^2\right)^2 f'[l]\right) p'[l]+2 G l^2 \left(l^2+R^2\right) p'[l]^2+2 l^2
+\left(l^2+R^2\right) p''[l]\right)\right),0,0,0\right\},\left\{0,\frac{8 e^{G p[l]} G L \left(-3 l^2+\left(l^2+R^2\right) f[l]\right) p'[l] v'[l]}{\left(l^2+R^2\right)^2
+f[l]},0,0\right\},\left\{0,0,-\frac{1}{\left(l^2+R^2\right) f[l]^3}4 e^{G p[l]} G L \left(-3 l \left(l^2+R^2\right) f'[l] p'[l] v'[l]+2 f[l] \left(G
+l \left(l^2+R^2\right) p'[l]^2 v'[l]+l \left(l^2+R^2\right) v'[l] p''[l]+p'[l] \left(R^2 v'[l]+l \left(l^2+R^2\right) v'[l]^2+l \left(l^2+R^2\right)
+v''[l]\right)\right)\right),0\right\},\left\{0,0,0,-\frac{1}{\left(l^2+R^2\right) f[l]^3}4 e^{G p[l]} G L \text{Sin}[\text{th}]^2 \left(-3 l \left(l^2+R^2\right)
+f'[l] p'[l] v'[l]+2 f[l] \left(G l \left(l^2+R^2\right) p'[l]^2 v'[l]+l \left(l^2+R^2\right) v'[l] p''[l]+p'[l] \left(R^2 v'[l]+l \left(l^2+R^2\right)
+v'[l]^2+l \left(l^2+R^2\right) v''[l]\right)\right)\right)\right\}\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{secondPiece} = }\\
+\pmb{\text{Table}[}\\
+\pmb{\text{Simplify}[}\\
+\pmb{\text{Sum}[2*\text{covDevLowDevF}[[\text{gamma},\text{alpha}]]*}\\
+\pmb{\text{genDelta}[\{\text{gamma},\text{del},\text{kappa},\text{lambda}\},}\\
+\pmb{\{\text{alpha},\text{beta},\text{rho},\text{sigma}\}]*}\\
+\pmb{\text{RiemannFirstCoupleRaised}[[\text{kappa},\text{lambda},\text{rho},\text{sigma}]]*}\\
+\pmb{\text{deltaMetric}[[\text{beta},\text{mu},\text{nu},\text{del}]],\{\text{gamma},n\},\{\text{alpha},n\},}\\
+\pmb{\{\text{del},n\},\{\text{kappa},n\},\{\text{lambda},n\},\{\text{beta},n\},\{\text{rho},n\},}\\
+\pmb{\{\text{sigma},n\}]],\{\text{mu},n\},\{\text{nu},n\}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{}}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{T=}\\
+\pmb{(1/(8*\text{Pi}))*}\\
+\pmb{\text{Table}[\text{Simplify}[D[p[l],\text{coords}[\text{mu}]]*D[p[l],\text{coords}[\text{nu}]]-}\\
+\pmb{(1/2)*}\\
+\pmb{\text{Simplify}[}\\
+\pmb{\text{Sum}[D[p[l],\text{coords}[\text{alpha}]]*\text{ginv}[[\text{alpha},\text{beta}]]*}\\
+\pmb{D[p[l],\text{coords}[\text{beta}]],\{\text{alpha},n\},\{\text{beta},n\}]*}\\
+\pmb{g[[\text{mu},\text{nu}]]]-\text{secondPiece}[[\text{mu},\text{nu}]]],\{\text{mu},n\},\{\text{nu},n\}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\left\{\frac{1}{2 \pi  \left(l^2+R^2\right)^3 f[l]^3}e^{G p[l]+2 v[l]} G L \left(3 l^2 \left(l^2+R^2\right) f'[l] p'[l]+2 \left(l^2+R^2\right)^2
+f[l]^2 \left(G p'[l]^2+p''[l]\right)-f[l] \left(\left(4 l R^2+\left(l^2+R^2\right)^2 f'[l]\right) p'[l]+2 G l^2 \left(l^2+R^2\right) p'[l]^2+2 l^2
+\left(l^2+R^2\right) p''[l]\right)\right),0,0,0\right\},\left\{0,-\frac{e^{G p[l]} G L \left(-3 l^2+\left(l^2+R^2\right) f[l]\right) p'[l] v'[l]}{\pi
+ \left(l^2+R^2\right)^2 f[l]},0,0\right\},\left\{0,0,\left(e^{G p[l]} G L \left(-3 l \left(l^2+R^2\right) f'[l] p'[l] v'[l]+2 f[l] \left(G l \left(l^2+R^2\right)
+p'[l]^2 v'[l]+l \left(l^2+R^2\right) v'[l] p''[l]+p'[l] \left(R^2 v'[l]+l \left(l^2+R^2\right) v'[l]^2+l \left(l^2+R^2\right) v''[l]\right)\right)\right)\right)/\left(2
+\pi  \left(l^2+R^2\right) f[l]^3\right),0\right\},\left\{0,0,0,\frac{1}{2 \pi  \left(l^2+R^2\right) f[l]^3}e^{G p[l]} G L \text{Sin}[\text{th}]^2
+\left(-3 l \left(l^2+R^2\right) f'[l] p'[l] v'[l]+2 f[l] \left(G l \left(l^2+R^2\right) p'[l]^2 v'[l]+l \left(l^2+R^2\right) v'[l] p''[l]+p'[l] \left(R^2
+v'[l]+l \left(l^2+R^2\right) v'[l]^2+l \left(l^2+R^2\right) v''[l]\right)\right)\right)\right\}\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{equation}=\text{Table}[\text{Simplify}[\text{Einstein}[[\text{mu},\text{nu}]]-8*\text{Pi}*T[[\text{mu},\text{nu}]]],}\\
+\pmb{\{\text{mu},n\},\{\text{nu},n\}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\left\{\frac{1}{\left(l^2+R^2\right)^3 f[l]^3}e^{2 v[l]} \left(\left(l^2+R^2\right) f[l] \left(-\left(\left(l^2+2 R^2\right) f[l]\right)+\left(l^2+R^2\right)
+f[l]^2+l \left(l^2+R^2\right) f'[l]\right)-4 e^{G p[l]} G L \left(3 l^2 \left(l^2+R^2\right) f'[l] p'[l]+2 \left(l^2+R^2\right)^2 f[l]^2 \left(G
+p'[l]^2+p''[l]\right)-f[l] \left(\left(4 l R^2+\left(l^2+R^2\right)^2 f'[l]\right) p'[l]+2 G l^2 \left(l^2+R^2\right) p'[l]^2+2 l^2 \left(l^2+R^2\right)
+p''[l]\right)\right)\right),0,0,0\right\},\left\{0,\frac{1}{\left(l^2+R^2\right)^2 f[l]}\left(-\left(\left(l^2+R^2\right) f[l]^2\right)-24 e^{G p[l]}
+G l^2 L p'[l] v'[l]+f[l] \left(l^2+2 \left(l^2+R^2\right) \left(l+4 e^{G p[l]} G L p'[l]\right) v'[l]\right)\right),0,0\right\},\left\{0,0,\frac{1}{2
+\left(l^2+R^2\right) f[l]^3}\left(-\left(\left(l^2+R^2\right) f[l] f'[l] \left(l+\left(l^2+R^2\right) v'[l]\right)\right)+2 f[l]^2 \left(R^2+l \left(l^2+R^2\right)
+v'[l]+\left(l^2+R^2\right)^2 v'[l]^2+\left(l^2+R^2\right)^2 v''[l]\right)+8 e^{G p[l]} G L \left(3 l \left(l^2+R^2\right) f'[l] p'[l] v'[l]-2 f[l]
+\left(G l \left(l^2+R^2\right) p'[l]^2 v'[l]+l \left(l^2+R^2\right) v'[l] p''[l]+p'[l] \left(R^2 v'[l]+l \left(l^2+R^2\right) v'[l]^2+l \left(l^2+R^2\right)
+v''[l]\right)\right)\right)\right),0\right\},\left\{0,0,0,\frac{1}{2 f[l]^3}\text{Sin}[\text{th}]^2 \left(24 e^{G p[l]} G l L f'[l] p'[l] v'[l]-f[l]
+f'[l] \left(l+\left(l^2+R^2\right) v'[l]\right)+2 f[l]^2 \left(\frac{R^2}{l^2+R^2}+l v'[l]+\left(l^2+R^2\right) v'[l]^2+\left(l^2+R^2\right) v''[l]\right)-\frac{1}{l^2+R^2}16
+e^{G p[l]} G L f[l] \left(G l \left(l^2+R^2\right) p'[l]^2 v'[l]+l \left(l^2+R^2\right) v'[l] p''[l]+p'[l] \left(R^2 v'[l]+l \left(l^2+R^2\right)
+v'[l]^2+l \left(l^2+R^2\right) v''[l]\right)\right)\right)\right\}\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{equation}[[4,4]]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\frac{1}{2 f[l]^3}\text{Sin}[\text{th}]^2 \left(24 e^{G p[l]} G l L f'[l] p'[l] v'[l]-f[l] f'[l] \left(l+\left(l^2+R^2\right) v'[l]\right)+2
+f[l]^2 \left(\frac{R^2}{l^2+R^2}+l v'[l]+\left(l^2+R^2\right) v'[l]^2+\left(l^2+R^2\right) v''[l]\right)-\frac{1}{l^2+R^2}16 e^{G p[l]} G L f[l]
+\left(G l \left(l^2+R^2\right) p'[l]^2 v'[l]+l \left(l^2+R^2\right) v'[l] p''[l]+p'[l] \left(R^2 v'[l]+l \left(l^2+R^2\right) v'[l]^2+l \left(l^2+R^2\right)
+v''[l]\right)\right)\right)\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{}}\)
+\end{doublespace}
+
+\end{document}

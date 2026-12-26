@@ -1,0 +1,102 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass{article}
+\usepackage{amsmath, amssymb, graphics, setspace}
+
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\newcounter{mathematicapage}
+\begin{document}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{coords}=\{t,l,\text{th},\text{ph}\};}\\
+\pmb{n=4;}\\
+\pmb{g=\text{DiagonalMatrix}[\{-1,1,l{}^{\wedge}2+R{}^{\wedge}2,(l{}^{\wedge}2+R{}^{\wedge}2) \text{Sin}[\text{th}]{}^{\wedge}2\}];}\\
+\pmb{\text{ginv}=\text{Simplify}[\text{Inverse}[g]];}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{gam}=\text{Table}[\text{Simplify}[\text{Sum}[\text{ginv}[[\text{rho},s]]*(D[g[[s,\text{nu}]],\text{coords}[[\text{mu}]]]+D[g[[s,\text{mu}]],\text{coords}[[\text{nu}]]]-D[g[[\text{mu},\text{nu}]],\text{coords}[[s]]])/2,\{s,n\}]],}\\
+\pmb{\{\text{rho},n\},\{\text{mu},n\},\{\text{nu},n\}];}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{rie} = }\\
+\pmb{\text{Simplify}[\text{Table}[D[\text{gam}[[\text{rho},\text{nu},\text{sigma}]],\text{coords}[[\text{mu}]]]-D[\text{gam}[[\text{rho},\text{mu},\text{sigma}]],\text{coords}[[\text{nu}]]]+}\\
+\pmb{\text{Sum}[\text{gam}[[\text{rho},\text{mu},\text{lambda}]]*\text{gam}[[\text{lambda},\text{nu},\text{sigma}]]-\text{gam}[[\text{rho},\text{nu},\text{lambda}]]*\text{gam}[[\text{lambda},\text{mu},\text{sigma}]],\{\text{lambda},n\}],\{\text{mu},n\},\{\text{nu},n\},}\\
+\pmb{\{\text{rho},n\},\{\text{sigma},n\}]];}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{ricci1} = \text{Simplify}[\text{Table}[\text{Sum}[\text{rie}[[\text{sigma},\text{mu},\text{sigma},\text{nu}]],\{\text{sigma},n\}],\{\text{mu},n\},\{\text{nu},n\}]]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\{0,0,0,0\},\left\{0,-\frac{2 R^2}{\left(l^2+R^2\right)^2},0,0\right\},\{0,0,0,0\},\{0,0,0,0\}\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{TeXForm}[\text{ricci1}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\text{$\backslash $left(
+$\backslash $begin$\{$array$\}\{$cccc$\}$
+ 0 $\&$ 0 $\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ -$\backslash $frac$\{$2 R${}^{\wedge}$2$\}\{\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)${}^{\wedge}$2$\}$ $\&$ 0
+$\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ 0 $\&$ 0 $\backslash \backslash $
+$\backslash $end$\{$array$\}$
+$\backslash $right)}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{ricciscalar}=\text{Simplify}[\text{Sum}[\text{ginv}[[\text{mu},\text{nu}]]*\text{ricci1}[[\text{mu},\text{nu}]],\{\text{mu},n\},\{\text{nu},n\}]]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(-\frac{2 R^2}{\left(l^2+R^2\right)^2}\)
+\end{doublespace}
+
+Once we see that the ricci tensor is not zero we can compute the einstein tensor and invert the equations to see which stress energy tensor would
+be needed to sustain the wormhole metric.
+
+\begin{doublespace}
+\noindent\(\pmb{\text{Einstein} = \text{Simplify}[\text{Table}[\text{ricci1}[[\text{mu},\text{nu}]]-(1/2)*g[[\text{mu},\text{nu}]]*\text{ricciscalar},\{\text{mu},n\},\{\text{nu},n\}]]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\left\{-\frac{R^2}{\left(l^2+R^2\right)^2},0,0,0\right\},\left\{0,-\frac{R^2}{\left(l^2+R^2\right)^2},0,0\right\},\left\{0,0,\frac{R^2}{l^2+R^2},0\right\},\left\{0,0,0,\frac{R^2
+\text{Sin}[\text{th}]^2}{l^2+R^2}\right\}\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{EinsteinRaised} = \text{Simplify}[\text{Table}[\text{Sum}[\text{ginv}[[\text{mu},\text{rho}]]*\text{Einstein}[[\text{rho},\text{nu}]],\{\text{rho},n\}],\{\text{mu},n\},\{\text{nu},n\}]]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\left\{\left\{\frac{R^2}{\left(l^2+R^2\right)^2},0,0,0\right\},\left\{0,-\frac{R^2}{\left(l^2+R^2\right)^2},0,0\right\},\left\{0,0,\frac{R^2}{\left(l^2+R^2\right)^2},0\right\},\left\{0,0,0,\frac{R^2}{\left(l^2+R^2\right)^2}\right\}\right\}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\pmb{\text{TeXForm}[(1/(8*\text{Pi}))\text{EinsteinRaised}]}\)
+\end{doublespace}
+
+\begin{doublespace}
+\noindent\(\text{$\backslash $left(
+$\backslash $begin$\{$array$\}\{$cccc$\}$
+ $\backslash $frac$\{$R${}^{\wedge}$2$\}\{$8 $\backslash $pi  $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)${}^{\wedge}$2$\}$
+$\&$ 0 $\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ -$\backslash $frac$\{$R${}^{\wedge}$2$\}\{$8 $\backslash $pi  $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)${}^{\wedge}$2$\}$
+$\&$ 0 $\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ $\backslash $frac$\{$R${}^{\wedge}$2$\}\{$8 $\backslash $pi  $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)${}^{\wedge}$2$\}$
+$\&$ 0 $\backslash \backslash $
+ 0 $\&$ 0 $\&$ 0 $\&$ $\backslash $frac$\{$R${}^{\wedge}$2$\}\{$8 $\backslash $pi  $\backslash $left(l${}^{\wedge}$2+R${}^{\wedge}$2$\backslash $right)${}^{\wedge}$2$\}$
+$\backslash \backslash $
+$\backslash $end$\{$array$\}$
+$\backslash $right)}\)
+\end{doublespace}
+
+\end{document}
